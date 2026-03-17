@@ -55,11 +55,13 @@ namespace PhysicsEngine
 		CompoundObject(const PxTransform& pose = PxTransform(PxIdentity), PxVec3 dimensions = PxVec3(.5f, .5f, .5f), PxReal density = 1.f)
 			: DynamicActor(pose)
 		{
+			/*
 			CreateShape(PxBoxGeometry(dimensions), density);
 			CreateShape(PxBoxGeometry(dimensions), density);
 			GetShape(0)->setLocalPose(PxTransform(PxVec3(-0.5f, .5f, .0f)));
-			GetShape(1)->setLocalPose(PxTransform(PxVec3(.5f,.5f,.0f)));
+			GetShape(1)->setLocalPose(PxTransform(PxVec3(.5f,.5f,.0f), PxQuat(5, PxVec3(0.0f,1.0f,0.0f))));
 			Color(PxVec3(255.f / 255.f, 140.f / 255.f, 54.f / 255.f));
+			*/
 		}
 	};
 

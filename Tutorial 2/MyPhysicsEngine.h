@@ -41,8 +41,10 @@ namespace PhysicsEngine
 	{
 		Plane* plane;
 		Box* box;
+		Box* box2;
 		Capsule* capsule;
 		CompoundObject* compound;
+		Box* boxArray[20];
 
 	public:
 		///A custom scene class
@@ -69,22 +71,47 @@ namespace PhysicsEngine
 			box->Color(color_palette[0]);
 			Add(box);
 
-			box = new Box(PxTransform(PxVec3(1.0f, 10.f, .0f)));
-			box->Color(color_palette[5]);
-			Add(box);
-
 			capsule = new Capsule(PxTransform(PxVec3(.0f, .0f, 5.f)), PxVec2(.5f,.5f));
 			capsule->Color(color_palette[2]);
 			Add(capsule);
 
 			compound = new CompoundObject(PxTransform(PxVec3(5.0f, 10.f, .0f)));
+				compound->CreateShape(PxCapsuleGeometry(PxReal(1.f), PxReal(2.f)), PxReal(0.01f));
+				compound->CreateShape(PxCapsuleGeometry(PxReal(1.f), PxReal(2.f)), PxReal(0.01f));
+				compound->CreateShape(PxCapsuleGeometry(PxReal(1.f), PxReal(2.f)), PxReal(0.01f));
+				compound->CreateShape(PxCapsuleGeometry(PxReal(1.f), PxReal(2.f)), PxReal(0.01f));
+				for (int i = 0; i < 4; i++) {
+					compound->GetShape(i)->setLocalPose(PxTransform(PxVec3(2.0f-((i+1) % 2), .5f, .0f), PxQuat(45 + (i * 90), PxVec3(0.0f, 1.0f, 0.0f))));
+				}
 			Add(compound);
 
+
+			// Create and store a set of 20 boxes within an array.
+			for (int i = 0; i < 20; i+=1) {
+				box2 = new Box(PxTransform(PxVec3(1.5f, .5f, .0f), PxQuat(45+(i*2), PxVec3(0.0f, 1.0f, 0.0f))));
+				box2->Get()->is<PxRigidBody>()->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC, true);
+				PxTransform pose = ((PxRigidBody*)box2->Get())->getGlobalPose();
+				box2->Get()->is<PxRigidBody>()->setGlobalPose(pose * PxTransform(PxQuat(45, PxVec3(0.0f, 0.0f, 1.0f))));
+				Add(box2);
+				boxArray[i] = box2;
+			}
 		}
 
-		//Custom udpate function
+		//Custom update function
 		virtual void CustomUpdate() 
 		{
+			PxRigidDynamic* px_actor = (PxRigidDynamic*)box->Get();
+			PxTransform position = px_actor->getGlobalPose();
+
+			px_actor->setGlobalPose(position * PxTransform(PxQuat(14, PxVec3(0.0f, 1.0f, 0.0f))));
+
+
+			PxTransform currentPosition;
+			for (Box* boxobj : boxArray) {
+				boxobj->Color(PxVec3(255.f / 255.f, 140.f / 255.f, 54.f/ 255.f));
+				currentPosition = boxobj->Get()->is<PxRigidDynamic>()->getGlobalPose();
+				boxobj->Get()->is<PxRigidDynamic>()->setGlobalPose(currentPosition * PxTransform(PxQuat(14, PxVec3(0.0f, 1.0f, 0.0f))));
+			}
 		}
 	};
 }

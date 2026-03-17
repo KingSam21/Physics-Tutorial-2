@@ -1,4 +1,16 @@
 ﻿  Tutorial 2.cpp
+C:\Users\Student\Downloads\PhysXTutorial-master\PhysXTutorial-master\Tutorial 2\MyPhysicsEngine.h(84,100): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'Tutorial%202.cpp')
+  
+C:\Users\Student\Downloads\PhysXTutorial-master\PhysXTutorial-master\Tutorial 2\MyPhysicsEngine.h(91,65): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'Tutorial%202.cpp')
+  
   VisualDebugger.cpp
+C:\Users\Student\Downloads\PhysXTutorial-master\PhysXTutorial-master\Tutorial 2\MyPhysicsEngine.h(84,100): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'VisualDebugger.cpp')
+  
+C:\Users\Student\Downloads\PhysXTutorial-master\PhysXTutorial-master\Tutorial 2\MyPhysicsEngine.h(91,65): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'VisualDebugger.cpp')
+  
   Generating Code...
   Tutorial 2.vcxproj -> C:\Users\Student\Downloads\PhysXTutorial-master\PhysXTutorial-master\x64\Debug\Tutorial 2.exe
